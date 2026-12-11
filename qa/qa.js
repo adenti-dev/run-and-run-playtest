@@ -627,8 +627,8 @@
   };
 
   // <stdin>
-  var W = 420;
-  var H = 240;
+  var W = 520;
+  var H = 300;
   function panel(title, draw) {
     const wrap = document.createElement("figure");
     const c = document.createElement("canvas");
@@ -652,8 +652,8 @@
   }
   for (const [i, age] of [0.12, 0.32, 0.6].entries()) {
     const fig = panel("shatter t=" + age + "s", (c) => {
-      c.translate(W / 2, H * 0.72);
-      c.scale(1.9, 1.9);
+      c.translate(W / 2, H * 0.74);
+      c.scale(2.3, 2.3);
       drawShatter(c, age, "#00E5FF", 21);
     });
     document.body.append(fig);
@@ -664,11 +664,11 @@
     const fig = panel("assembly " + seconds + "s to contact", (c) => {
       const field = new ShardField(1, () => 0.5);
       for (const [k, p] of field.points.entries()) {
-        p.x = 40 + k % 6 * 70 + k % 3 * 12;
-        p.y = 30 + Math.floor(k / 6) * 55;
+        p.x = 30 + k % 6 * 78 + k % 3 * 10;
+        p.y = W / 2 + 18 + Math.floor(k / 6) * 46;
       }
-      c.translate(W / 2, H * 0.78);
-      c.scale(1.15, 1.15);
+      c.translate(W / 2, H * 0.82 - 40);
+      c.scale(1, 1);
       drawAssembly(c, hazard, seconds, false, field, field.picks[0], rail, 0, 0, () => {
         c.beginPath();
         c.moveTo(-10, 0);
