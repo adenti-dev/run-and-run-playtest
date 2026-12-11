@@ -1,0 +1,161 @@
+#game {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+/* HUD는 유리처럼 얇게 — 상단 44px 아래로 내려오지 않는다. */
+.hud {
+  align-self: stretch;
+  gap: 10px;
+  background: linear-gradient(90deg, #08101ff2, #0b1424b8);
+  border-bottom: 1px solid #00e5ff2e;
+  padding: 2px 6px 2px 12px;
+  border-radius: 10px;
+  min-height: 38px;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.station {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.station strong {
+  font:
+    800 17px ui-monospace,
+    monospace;
+  color: var(--mint);
+  text-shadow: 0 0 12px #00e5ff99;
+}
+.station span {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.meter {
+  height: 3px;
+  flex: 1;
+  background: #1c2a44;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #00e5ff, #78ecd3);
+  box-shadow: 0 0 10px #00e5ffcc;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hud .utility {
+  pointer-events: auto;
+  min-width: 34px;
+  min-height: 34px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: 800 17px system-ui;
+  opacity: 0.75;
+}
+.hud #coins {
+  color: #ffcf85;
+  font:
+    700 13px ui-monospace,
+    monospace;
+}
+.hud #hearts {
+  font: 700 16px system-ui;
+  color: #ff5c7a;
+  text-shadow: 0 0 10px #ff1e4273;
+  white-space: nowrap;
+}
+#guide {
+  position: absolute;
+  align-self: center;
+  top: max(56px, calc(env(safe-area-inset-top) + 44px));
+  display: block;
+  max-width: 74%;
+  padding: 5px 11px;
+  border-radius: 18px;
+  background: #08101fc9;
+  border: 1px solid #00e5ff26;
+  color: #fff3d7;
+  font-size: 12.5px;
+  font-weight: 650;
+  text-align: center;
+  word-break: keep-all;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+#guide:empty {
+  display: none;
+}
+/* 하단 조작 — 화면을 가리지 않는 반투명 원형 버튼 두 개. */
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 max(14px, env(safe-area-inset-right) + 6px)
+    max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left) + 6px);
+  pointer-events: none;
+}
+.pad {
+  pointer-events: auto;
+  width: 68px;
+  height: 68px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 1px solid #00e5ff59;
+  background: #08101f6b;
+  color: #fff3d7;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: 0 0 18px #00e5ff1f;
+}
+.pad b {
+  font: 700 19px system-ui;
+  line-height: 1;
+}
+.pad span {
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.72;
+}
+.pad#jump {
+  border-color: #00e5ffa6;
+  background: #00e5ff1f;
+  color: #eafeff;
+}
+.pad[data-active="true"] {
+  transform: scale(0.94);
+  background: #00e5ff33;
+}
+.pad#jump.turn {
+  background: #00e5ff42;
+  border-color: #b1ebff;
+  box-shadow: 0 0 22px #69d9ff8c;
+}
+
+#guide.perfect {
+  color: #ffe0a5;
+  background: #1b1a10d9;
+  border-color: #ffd54f66;
+  font-weight: 800;
+}
