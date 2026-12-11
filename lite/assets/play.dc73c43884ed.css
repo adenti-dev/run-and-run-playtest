@@ -66,6 +66,30 @@
     700 13px ui-monospace,
     monospace;
 }
+.hud #shield {
+  font: 800 11px ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  color: #b9f8ff;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid #00e5ff73;
+  background: #00e5ff1f;
+  text-shadow: 0 0 10px #00e5ffcc;
+  animation: shieldPulse 1.6s ease-in-out infinite;
+  white-space: nowrap;
+}
+.hud #shield[hidden] {
+  display: none;
+}
+@keyframes shieldPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px #00e5ff33;
+  }
+  50% {
+    box-shadow: 0 0 16px #00e5ff88;
+  }
+}
 .hud #hearts {
   font: 700 16px system-ui;
   color: #ff5c7a;
