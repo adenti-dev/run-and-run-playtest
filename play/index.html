@@ -8,14 +8,14 @@
 <canvas id="unity-canvas" tabindex="0" aria-label="Run and Run 플레이 화면"></canvas>
 <div id="status" role="status">게임 불러오는 중…</div>
 <div id="rotate">휴대폰을 가로로 돌려 주세요.</div>
-<script src="Build/unity-web.loader.js"></script>
+<script src="Build/runner.4b4b3ab970b1b93d.loader.js"></script>
 <script>
 const canvas=document.querySelector("canvas"), statusBox=document.getElementById("status");
 createUnityInstance(canvas,{
         arguments: [],
-        dataUrl: "Build/unity-web.data",
-        frameworkUrl: "Build/unity-web.touch.framework.js",
-        codeUrl: "Build/unity-web.wasm",
+        dataUrl: "Build/runner.43c87c53139aac51.data",
+        frameworkUrl: "Build/runner.dec983c43a303849.framework.js",
+        codeUrl: "Build/runner.3571da0e686c397d.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Run and Run",
         productName: "Run and Run Playtest",
@@ -23,5 +23,5 @@ createUnityInstance(canvas,{
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
 }, progress => {statusBox.textContent="게임 불러오는 중  "+Math.round(progress*100)+"%";})
 .then(()=>{statusBox.hidden=true;canvas.focus();})
-.catch(()=>{statusBox.textContent="Unity를 불러올 수 없어요. ";const fallback=document.createElement("a");fallback.href="../lite/";fallback.style.color="#00e5ff";fallback.textContent="가벼운 버전으로 플레이";statusBox.append(fallback);});
+.catch(()=>{statusBox.textContent="게임을 열 수 없어요. "; const link=document.createElement("a"); link.href="../lite/"; link.textContent="가벼운 버전으로 플레이"; link.style.color="#00e5ff"; statusBox.append(link);});
 </script></body></html>
