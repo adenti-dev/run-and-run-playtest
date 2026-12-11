@@ -1,0 +1,41 @@
+@media (min-aspect-ratio: 2/1) and (max-height: 390px) {
+  .safe {
+    padding-top: 8px;
+  }
+  .home-body {
+    padding-bottom: 0;
+  }
+  h1 {
+    margin-bottom: 8px;
+  }
+  .journey {
+    margin-bottom: 8px;
+  }
+  .pad {
+    min-height: 48px;
+  }
+}
+@media (orientation: portrait) {
+  .home-body {
+    justify-content: flex-end;
+    padding-bottom: 10vh;
+  }
+  h1 {
+    font-size: 15vw;
+  }
+  .safe {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .hud {
+    gap: 6px;
+  }
+  .pad {
+    min-width: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active {
+    transform: none;
+  }
+}
