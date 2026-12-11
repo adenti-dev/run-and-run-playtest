@@ -1,0 +1,120 @@
+#game {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.hud {
+  align-self: stretch;
+  gap: 12px;
+  background: linear-gradient(90deg, #112c33f5, #142d33b8);
+  padding: 3px 5px 3px 13px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.station {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+.station strong {
+  font:
+    800 20px ui-monospace,
+    monospace;
+  color: var(--mint);
+}
+.station span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.meter {
+  height: 4px;
+  flex: 1;
+  background: #496467;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--mint);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hud .utility {
+  pointer-events: auto;
+  min-width: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: 800 20px system-ui;
+}
+.hud #coins {
+  color: #ffcf85;
+  font:
+    700 14px ui-monospace,
+    monospace;
+}
+.hud #hearts {
+  font: 700 18px system-ui;
+  color: #ffa17d;
+  white-space: nowrap;
+}
+#guide {
+  position: absolute;
+  align-self: center;
+  top: max(70px, calc(env(safe-area-inset-top) + 55px));
+  display: block;
+  max-width: 76%;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #112d35e8;
+  color: #fff3d7;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+  word-break: keep-all;
+}
+#guide:empty {
+  display: none;
+}
+.controls {
+  pointer-events: none;
+}
+.pad {
+  pointer-events: auto;
+  min-width: 111px;
+  min-height: 54px;
+  padding: 6px 17px;
+  border: 1px solid #90a9a1;
+  background: #102a30ed;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-weight: 700;
+}
+.pad b {
+  font: 700 24px system-ui;
+}
+.pad#jump {
+  border: 0;
+  background: var(--mint);
+  color: var(--ink);
+}
+.pad[data-active="true"] {
+  transform: scale(0.96);
+}
+.pad#jump.turn {
+  background: #aaeaff;
+  box-shadow: 0 0 15px #69d9ff66;
+}
+
+#guide.perfect {
+  color: #ffe0a5;
+  background: #273e3f;
+  font-weight: 800;
+}
